@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wdth,wght@12..36,75..150,300..400&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #050e0f; color: #ededed; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "TikTok Sans", system-ui, sans-serif; font-variation-settings: "wdth" 120; font-weight: 300; -webkit-font-smoothing: antialiased; }
+  .card { display: grid; justify-items: center; text-align: center; translate: 0 -20px; }
+  img { width: 104px; height: 120px; image-rendering: pixelated; }
+  h1 { margin: 40px 0 0; font-weight: 300; font-size: 128px; line-height: 1; letter-spacing: -0.01em; }
+  p { margin: 28px 0 0; font-size: 40px; line-height: 1; color: #9ffbfe; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1><span data-snow-obstacle>Pixel Snow</span></h1>
+  <p><span data-snow-obstacle>by anashk.in</span></p>
+</div>
+<script type="module">
+  import { mountPixelSnow } from './pixel-snow.js';
+  const params = new URLSearchParams(location.search);
+  await document.fonts.ready;
+  window.snow = mountPixelSnow({
+    cellSize: Number(params.get('cell') ?? 4),
+    storm: Number(params.get('storm') ?? 0.3),
+    density: Number(params.get('density') ?? 1),
+    meltInterval: Number(params.get('melt') ?? 6000),
+    maxSettled: 24000,
+  });
+  window.ready = true;
+</script>
+</body>
+</html>

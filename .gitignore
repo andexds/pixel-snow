@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+
+# build output of build-site.sh
+dist/
+
+# rendered promo videos (large binaries)
+shots/**/*.mp4
+
+# server-specific deploy config
+deploy/

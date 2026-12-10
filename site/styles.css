@@ -1,0 +1,249 @@
+:root {
+  color-scheme: dark;
+  --bg: #050e0f;
+  --fg: #ededed;
+  --text: #f1f1f2;
+  --mint: #9ffbfe;
+  --panel: #091316;
+  --code-bg: #010202;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --muted: #a4afaf;
+  --gutter: clamp(1.5rem, 5vw, 3.5rem);
+  /* Baseline shift for 20px rows, the same ratio as .t-16/.t-32 in 2027v4. */
+  --row-shift: .1953rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: clamp(100%, 100vw / 120, 200%);
+}
+
+body {
+  margin: 0;
+  isolation: isolate;
+  font-family: "TikTok Sans", system-ui, sans-serif;
+  font-variation-settings: "wdth" 120;
+  font-weight: 300;
+  font-size: 1.25rem;
+  line-height: 1.25rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+h1, h2, h3, p, pre, fieldset { margin: 0; }
+h1, h2, h3 { font-weight: inherit; }
+a, button { color: var(--mint); }
+a { text-decoration: none; }
+button { padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; }
+:focus-visible { outline: 1px solid var(--mint); outline-offset: 4px; }
+a:hover, button:hover { background-color: #9ffbfe33; }
+::selection { color: var(--bg); background-color: var(--mint); }
+
+.wrap { width: min(1023px, calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 16px var(--gutter) 266px;
+  text-align: center;
+}
+/* The lamp from 2027v4 hangs at the top of the page and scrolls away with it.
+   The dust floats over the whole page in a viewport layer. */
+.atmosphere, .dust {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: max(100vh, 1000px);
+  pointer-events: none;
+}
+.atmosphere {
+  -webkit-mask-image: linear-gradient(black calc(100% - 96px), transparent);
+  mask-image: linear-gradient(black calc(100% - 96px), transparent);
+}
+.dust { position: fixed; inset: 0; height: 100%; }
+.languages {
+  width: min(995px, calc(100% - var(--gutter) * 2));
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  justify-content: space-between;
+}
+.languages [aria-current] { color: var(--fg); }
+.hero-crystal { display: block; width: 2.1666rem; height: auto; margin: 72px auto 0; }
+.hero h1 { margin-top: 8px; }
+.byline { display: inline-block; }
+.intro { margin-top: 80px; }
+.intro span { display: block; }
+.package { margin-top: 176px; }
+.install {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 100%;
+  padding: 20px 40px;
+  background: var(--panel);
+  text-align: left;
+}
+.install p { font-size: 2rem; line-height: 2rem; overflow-wrap: anywhere; }
+.install code { font: inherit; }
+.install p > span { margin-right: 8px; }
+.copy-button { flex: none; display: block; width: 40px; height: 40px; }
+.copy-button img { display: block; }
+.download { display: table; margin: 16px auto 0; }
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 501fr) minmax(0, 522fr);
+  align-items: start;
+}
+/* The same baseline-aligned text rows as index.css in 2027v4. */
+.hero h1, .config-grid :is(h2, h3), .usage h2 {
+  font-size: 2rem;
+  line-height: 2rem;
+  position: relative;
+  top: .3125rem;
+}
+:is(.languages a, .byline, .intro, .download, .field :is(label, output), .scroll-field legend, .segments span > span, .install p) {
+  position: relative;
+  top: var(--row-shift);
+}
+.install p { top: .3125rem; }
+.usage h3, .usage .example-label > :is(a, span) {
+  font-size: 1rem;
+  line-height: 1rem;
+  position: relative;
+  top: .15625rem;
+}
+
+.config-grid { align-items: stretch; color: var(--text); }
+#settings {
+  min-width: 0;
+  min-height: 562px;
+  padding: 16px 26px 16px 29px;
+  border: 4px solid var(--panel);
+  border-right: 0;
+}
+.fields { display: grid; gap: 12px; margin-top: 32px; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 10px; }
+.field output { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.field input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+/* Figma: a faint full-width track with the mint part up to the thumb. */
+.field input { background-image: linear-gradient(var(--mint), var(--mint)), linear-gradient(#9ffbfe33, #9ffbfe33); background-size: var(--progress, 0%) 1.5px, 100% 1.5px; background-position: left center, left center; background-repeat: no-repeat; }
+.field input::-webkit-slider-runnable-track { height: 1.5px; }
+.field input::-moz-range-track { height: 1.5px; }
+.field input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7.25px;
+  border: 0;
+  background: #fff;
+}
+.field input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+.range-ends {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  /* 1.5 times closer to the track than before: 16px → about 11px. */
+  margin-top: -9px;
+  /* 1.5 times more room before the next field: 15px → about 23px. */
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1rem;
+}
+.scroll-field { min-width: 0; padding: 0; border: 0; }
+.scroll-field legend { padding: 0; margin-bottom: 10px; }
+.segments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--mint); }
+.segments label { position: relative; display: grid; cursor: pointer; }
+.segments input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.segments label > span { display: grid; place-items: center; min-height: 52px; padding: 4px 16px; text-align: center; background: var(--bg); }
+.segments input:checked + span { background: var(--mint); color: var(--bg); }
+.segments input:focus-visible + span { outline: 1px solid var(--mint); outline-offset: 4px; }
+.segments input:hover:not(:checked) + span { background: #9ffbfe33; }
+
+.code-panel { position: relative; min-width: 0; min-height: 562px; padding: 20px 40px; background: var(--panel); }
+.code-panel .copy-button { position: absolute; top: 20px; right: 20px; }
+pre { overflow-x: auto; font: 400 14px/1.65 var(--mono); tab-size: 2; }
+.code-panel pre { margin-top: 32px; }
+.syntax-keyword { color: #c4b8ff; }
+.syntax-string { color: #b6e3af; }
+.syntax-number { color: #f3c1a8; }
+.syntax-property { color: #a7d4ff; }
+.syntax-function { color: var(--mint); }
+
+.usage { margin-top: 3.5rem; }
+.usage-copy, .footer-author { grid-column: 2; min-width: 0; }
+.example { margin-top: 1rem; }
+.example:first-of-type { margin-top: 1.5rem; }
+.usage h3, .example-label > span { opacity: .6; }
+.example-label { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.example a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.example a:hover {
+  background: linear-gradient(#f9452c, #f9452c) 0 .151rem / 100% 1rem no-repeat;
+  color: var(--bg);
+  text-decoration: none;
+}
+.example pre {
+  margin-top: 1rem;
+  padding: 12px 16px;
+  background: var(--panel);
+}
+.footer { padding-block: 3.5rem 2.5rem; }
+.footer-author { display: flex; align-items: center; gap: .75rem; }
+.footer img { flex: none; object-fit: cover; }
+.footer p { color: var(--muted); }
+.copy-feedback {
+  position: fixed;
+  z-index: 1001;
+  inset: auto 16px 16px auto;
+  max-width: calc(100vw - 32px);
+  color: var(--bg);
+  background: var(--mint);
+  font-size: 1rem;
+  line-height: 1rem;
+}
+.copy-feedback:not(:empty) { padding: 6px 10px; }
+
+@media (min-width: 1150px) {
+  .config-grid, .usage, .footer { position: relative; left: 23.5px; }
+}
+
+@media (max-width: 740px) {
+  .hero { padding-bottom: 120px; }
+  .hero-crystal { margin-top: 56px; }
+  .intro { margin-top: 48px; }
+  .package { margin-top: clamp(96px, 24vw, 176px); }
+  .install { padding: 16px 20px; gap: 12px; }
+  .install p { font-size: clamp(16px, 5vw, 32px); line-height: 1; white-space: nowrap; }
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .usage-copy, .footer-author { grid-column: 1; }
+  #settings { min-height: 0; padding: 16px 20px 20px; border-right: 4px solid var(--panel); }
+  .fields { margin-top: 24px; }
+  .code-panel { min-height: 0; padding: 20px; }
+  .code-panel .copy-button { top: 16px; right: 12px; }
+  .code-panel pre { margin-top: 24px; }
+  pre { font-size: 13px; }
+}

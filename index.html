@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pixel Snow — пиксельный снег для сайтов.">
+  <meta name="theme-color" content="#050e0f">
+  <title>Pixel Snow — снег для сайтов</title>
+  <link rel="canonical" href="https://pixelsnow.anashk.in/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pixelsnow.anashk.in/">
+  <meta property="og:title" content="Pixel Snow">
+  <meta property="og:description" content="Пиксельный снег для сайтов. Падает, рассыпается и оседает на элементах.">
+  <meta property="og:image" content="https://pixelsnow.anashk.in/site/media/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./site/figma/crystal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/fonts/tiktok-sans.css">
+  <link rel="stylesheet" href="./site/styles.css">
+  <script type="module" src="./site/main.js"></script>
+  <script type="module" src="./site/atmosphere.js"></script>
+</head>
+<body>
+  <!-- Yandex.Metrika counter, the same one as on anashk.in -->
+  <script>
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(93438186, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/93438186" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+  <canvas class="atmosphere" aria-hidden="true"></canvas>
+  <canvas class="dust" aria-hidden="true"></canvas>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <nav class="languages" aria-label="Язык / Language">
+        <a href="?lang=en" lang="en" hreflang="en">eng</a>
+        <a href="?lang=ru" lang="ru" hreflang="ru" aria-current="true">rus</a>
+      </nav>
+      <div class="hero-brand">
+        <img class="hero-crystal" src="./site/figma/crystal.svg" width="34.666" height="40" alt="">
+        <h1 id="hero-title">Pixel Snow</h1>
+        <a class="byline" href="https://anashk.in/?lang=ru" lang="en">by anashk.in</a>
+        <p class="intro">
+          <span data-en="Pixel snow for websites.">Пиксельный снег для сайтов.</span>
+          <span data-en="It falls, breaks apart, and settles on elements.">Падает, рассыпается и оседает на элементах.</span>
+        </p>
+      </div>
+      <div class="package">
+        <div class="install" data-snow-obstacle>
+          <p><span aria-hidden="true">$</span> <code id="install-command">npm install pixel-snow</code></p>
+          <button class="copy-button" type="button" data-copy="install-command" aria-label="скопировать команду" data-en-label="copy command">
+            <img src="./site/figma/icon-copy.svg" width="40" height="40" alt="">
+          </button>
+        </div>
+        <a class="download" href="./library/pixel-snow.js" download data-en="download JS file">скачать JS файл</a>
+      </div>
+    </section>
+
+    <section id="configurator" class="config-grid wrap columns" aria-labelledby="configurator-title">
+      <form id="settings">
+        <h2 id="configurator-title" data-en="configurator">конструктор</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="cellSize" data-en="cell size">размер клетки</label><output for="cellSize">2px</output>
+            <input id="cellSize" name="cellSize" type="range" min="1" max="12" value="2">
+          </div>
+          <div class="field">
+            <label for="density" data-en="density">плотность</label><output for="density">1×</output>
+            <input id="density" name="density" type="range" min="0" max="4" step="0.1" value="1">
+          </div>
+          <div class="field">
+            <label for="storm" data-en="weather">погода</label><output for="storm">спокойно</output>
+            <input id="storm" name="storm" type="range" min="0" max="1" step="0.05" value="0.3">
+            <span class="range-ends" aria-hidden="true"><span data-en="calm">спокойно</span><span data-en="blizzard">метель</span></span>
+          </div>
+          <div class="field">
+            <label for="meltInterval" data-en="melt interval">интервал таяния</label><output for="meltInterval">4 сек</output>
+            <input id="meltInterval" name="meltInterval" type="range" min="0" max="60" step="0.5" value="4">
+          </div>
+          <div class="field">
+            <label for="maxSettled" data-en="settled cell limit">лимит осевших клеток</label><output for="maxSettled">8 000</output>
+            <input id="maxSettled" name="maxSettled" type="range" min="0" max="24000" step="100" value="8000">
+          </div>
+          <fieldset class="scroll-field">
+            <legend data-en="when scrolling">при прокрутке</legend>
+            <div class="segments">
+              <label><input type="radio" name="scroll" value="fixed"><span data-en="snow stays put">снег статичен</span></label>
+              <label><input type="radio" name="scroll" value="page" checked><span data-en="snow falls">падает</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="scroll-field">
+            <legend data-en="on phones">на телефоне</legend>
+            <div class="segments">
+              <label><input type="radio" name="mobile" value="simple" checked><span data-en="snow on the floor">снег внизу</span></label>
+              <label><input type="radio" name="mobile" value="full"><span data-en="like desktop">как на компе</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+
+      <div class="code-panel" data-snow-obstacle>
+        <h3 data-en="generated code">готовый код</h3>
+        <button class="copy-button" type="button" data-copy="generated-code" aria-label="скопировать код" data-en-label="copy code">
+          <img src="./site/figma/icon-copy.svg" width="40" height="40" alt="">
+        </button>
+        <pre tabindex="0"><code id="generated-code"></code></pre>
+      </div>
+      <noscript><p>Для снега и конструктора нужен JavaScript. Файл библиотеки можно скачать выше.</p></noscript>
+    </section>
+
+    <section id="usage" class="wrap usage columns" aria-labelledby="usage-title">
+      <div class="usage-copy">
+        <h2 id="usage-title" data-en="integration">подключение</h2>
+        <article class="example">
+          <div class="example-label">
+            <h3 lang="en">Direct import</h3>
+            <a href="./library/pixel-snow.js" download data-en="download pixel-snow.js">скачать pixel-snow.js</a>
+          </div>
+          <pre tabindex="0"><code><span class="syntax-keyword">&lt;script</span> <span class="syntax-property">type</span>=<span class="syntax-string">"module"</span><span class="syntax-keyword">&gt;</span>
+  <span class="syntax-keyword">import</span> { mountPixelSnow }
+    <span class="syntax-keyword">from</span> <span class="syntax-string">'./library/pixel-snow.js'</span>;
+
+  <span class="syntax-function">mountPixelSnow</span>();
+<span class="syntax-keyword">&lt;/script&gt;</span></code></pre>
+        </article>
+        <article class="example">
+          <h3 data-en="via npm">через npm</h3>
+          <pre tabindex="0"><code data-syntax="js">import { mountPixelSnow } from 'pixel-snow';
+
+mountPixelSnow();</code></pre>
+        </article>
+        <article class="example">
+          <div class="example-label">
+            <h3 data-en="where snow settles">где оседает снег</h3>
+            <span data-en="clicks and scrolling pass through">снег пропускает клики и прокрутку</span>
+          </div>
+          <pre tabindex="0"><code><span class="syntax-keyword">&lt;div</span> <span class="syntax-property">data-snow-obstacle</span><span class="syntax-keyword">&gt;</span>
+  <span data-en="Snow settles here.">Здесь оседает снег.</span>
+<span class="syntax-keyword">&lt;/div&gt;</span></code></pre>
+        </article>
+        <article class="example">
+          <h3 data-en="controlling playback">управление анимацией</h3>
+          <pre tabindex="0"><code data-syntax="js">const snow = mountPixelSnow();
+snow.pause();
+snow.resume();
+snow.destroy();</code></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-area">
+    <div class="wrap footer columns">
+      <div class="footer-author">
+        <img src="./assets/andrey-anashkin.png" width="48" height="48" loading="lazy" alt="">
+        <div><p lang="en">Created by</p><a href="https://anashk.in/?lang=ru" data-en="Andrey Anashkin">Андрей Анашкин</a></div>
+      </div>
+    </div>
+  </footer>
+  <p class="copy-feedback" role="status" id="copy-feedback"></p>
+</body>
+</html>

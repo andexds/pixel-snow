@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pixel Snow — Open Graph</title>
+  <link rel="stylesheet" href="./assets/fonts/tiktok-sans.css">
+  <link rel="stylesheet" href="./site/styles.css">
+  <style>
+    /* The Open Graph card: 600×315 CSS px, captured at 2x as 1200×630. */
+    html, body { height: 100%; overflow: hidden; }
+    main { height: 100%; display: grid; place-items: center; }
+    .hero { padding: 0; overflow: visible; translate: 0 -26px; }
+    .hero-crystal { margin-top: 0; }
+    .hero h1 { margin-top: 14px; font-size: 3rem; line-height: 3rem; }
+    .byline { display: block; margin-top: 6px; color: var(--mint); font-size: 1.5rem; line-height: 1.75rem; }
+  </style>
+  <script type="module" src="./site/atmosphere.js"></script>
+</head>
+<body>
+  <canvas class="atmosphere" aria-hidden="true"></canvas>
+  <canvas class="dust" aria-hidden="true"></canvas>
+  <main>
+    <section class="hero">
+      <img class="hero-crystal" src="./site/figma/crystal.svg" width="34.666" height="40" alt="">
+      <h1>Pixel Snow</h1>
+      <span class="byline">by anashk.in</span>
+    </section>
+  </main>
+  <script type="module">
+    import { mountPixelSnow } from './library/pixel-snow.js';
+    const params = new URLSearchParams(location.search);
+    await document.fonts.ready;
+    window.snow = mountPixelSnow({
+      cellSize: Number(params.get('cell') ?? 2),
+      storm: Number(params.get('storm') ?? 0.3),
+      density: Number(params.get('density') ?? 1.5),
+      maxSettled: Number(params.get('max') ?? 8000),
+      mobile: 'full',
+    });
+    window.ready = true;
+  </script>
+</body>
+</html>

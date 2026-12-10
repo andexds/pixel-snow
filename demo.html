@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pixel Snow — demo</title>
+  <link rel="icon" href="./site/figma/crystal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/fonts/tiktok-sans.css">
+  <link rel="stylesheet" href="./site/styles.css">
+  <style>
+    /* A single screen for recording: the top of the site, centred in the frame. */
+    html, body { height: 100%; overflow: hidden; }
+    main { min-height: 100%; display: grid; align-content: center; }
+    .hero { padding-bottom: 16px; }
+    .install { padding-inline: 40px; }
+    .intro { margin-top: 56px; }
+    .package { margin-top: 112px; }
+  </style>
+  <script type="module" src="./site/atmosphere.js"></script>
+</head>
+<body>
+  <canvas class="atmosphere" aria-hidden="true"></canvas>
+  <canvas class="dust" aria-hidden="true"></canvas>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-brand">
+        <img class="hero-crystal" src="./site/figma/crystal.svg" width="34.666" height="40" alt="">
+        <h1 id="hero-title">Pixel Snow</h1>
+        <a class="byline" href="https://anashk.in/" lang="en">by anashk.in</a>
+        <p class="intro">
+          <span>Пиксельный снег для сайтов.</span>
+          <span>Падает, рассыпается и оседает на элементах.</span>
+        </p>
+      </div>
+      <div class="package">
+        <div class="install" data-snow-obstacle>
+          <p><code>pixelsnow.anashk.in</code></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module">
+    // ?cell=2&storm=1&density=3&melt=5000&lang=en
+    import { mountPixelSnow } from './library/pixel-snow.js';
+    const params = new URLSearchParams(location.search);
+    if (params.get('lang') === 'en') {
+      document.documentElement.lang = 'en';
+      const [first, second] = document.querySelectorAll('.intro span');
+      first.textContent = 'Pixel snow for websites.';
+      second.textContent = 'It falls, breaks apart, and settles on elements.';
+    }
+    await document.fonts.ready;
+    window.snow = mountPixelSnow({
+      cellSize: Number(params.get('cell') ?? 2),
+      storm: Number(params.get('storm') ?? 1),
+      density: Number(params.get('density') ?? 3),
+      meltInterval: Number(params.get('melt') ?? 5000),
+      maxSettled: Number(params.get('max') ?? 8000),
+      mobile: 'full',
+    });
+    window.ready = true;
+  </script>
+</body>
+</html>

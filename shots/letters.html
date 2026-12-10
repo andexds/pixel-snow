@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wdth,wght@12..36,75..150,300..500&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #050e0f; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  .run { position: absolute; }
+  p { position: absolute; left: 0; right: 0; top: 760px; margin: 0; text-align: center; font: 300 40px/1 "TikTok Sans", system-ui, sans-serif; font-variation-settings: "wdth" 120; color: #9ffbfe; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<canvas id="type"></canvas>
+<p><span data-snow-obstacle>by anashk.in</span></p>
+<script type="module">
+  import { mountPixelSnow } from './pixel-snow.js';
+  const params = new URLSearchParams(location.search);
+  const cell = Number(params.get('cell') ?? 3);
+  const size = Number(params.get('size') ?? 300);
+  await document.fonts.load(`400 ${size}px "TikTok Sans"`);
+  await document.fonts.ready;
+  const canvas = document.getElementById('type');
+  const width = innerWidth, height = innerHeight, dpr = devicePixelRatio;
+  canvas.width = width * dpr; canvas.height = height * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.font = `400 ${size}px "TikTok Sans"`;
+  ctx.fontStretch = 'semi-expanded';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#ededed';
+  ctx.fillText('Pixel Snow', width / 2, Number(params.get('baseline') ?? 680));
+  // Turn the drawn glyphs into horizontal runs of snow cells, one obstacle per run.
+  const pixels = ctx.getImageData(0, 0, width * dpr, height * dpr).data;
+  const covered = (cx, cy) => {
+    let sum = 0, count = 0;
+    for (let y = cy * cell * dpr; y < (cy + 1) * cell * dpr; y++)
+      for (let x = cx * cell * dpr; x < (cx + 1) * cell * dpr; x++) { sum += pixels[(y * width * dpr + x) * 4 + 3]; count++; }
+    return sum / count > 140;
+  };
+  const columns = Math.floor(width / cell), rows = Math.floor(height / cell);
+  for (let y = 0; y < rows; y++) {
+    let start = -1;
+    for (let x = 0; x <= columns; x++) {
+      const solid = x < columns && covered(x, y);
+      if (solid && start < 0) start = x;
+      if (!solid && start >= 0) {
+        const run = document.createElement('div');
+        run.className = 'run';
+        run.dataset.snowObstacle = '';
+        Object.assign(run.style, { left: `${start * cell}px`, top: `${y * cell}px`, width: `${(x - start) * cell}px`, height: `${cell}px` });
+        document.body.append(run);
+        start = -1;
+      }
+    }
+  }
+  window.snow = mountPixelSnow({
+    cellSize: cell,
+    storm: Number(params.get('storm') ?? 0.3),
+    density: Number(params.get('density') ?? 1),
+    meltInterval: Number(params.get('melt') ?? 8000),
+    maxSettled: 24000,
+  });
+  window.runs = document.querySelectorAll('.run').length;
+  window.ready = true;
+</script>
+</body>
+</html>

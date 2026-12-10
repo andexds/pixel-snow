@@ -1,0 +1,42 @@
+{
+  "name": "pixel-snow",
+  "version": "0.2.1",
+  "description": "Dependency-free pixel snow with DOM obstacles, snow piles and a calm-to-blizzard weather control.",
+  "license": "MIT",
+  "author": "Andrey Anashkin (https://anashk.in/)",
+  "homepage": "https://pixelsnow.anashk.in/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andexds/pixel-snow.git",
+    "directory": "library"
+  },
+  "bugs": "https://github.com/andexds/pixel-snow/issues",
+  "type": "module",
+  "main": "./pixel-snow.js",
+  "types": "./pixel-snow.d.ts",
+  "exports": {
+    ".": {
+      "types": "./pixel-snow.d.ts",
+      "import": "./pixel-snow.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "pixel-snow.js",
+    "pixel-snow.d.ts",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:demo": "node build-demo.mjs",
+    "check:demo": "node build-demo.mjs --check"
+  },
+  "keywords": [
+    "snow",
+    "pixel-art",
+    "canvas",
+    "animation",
+    "browser",
+    "blizzard",
+    "winter"
+  ]
+}

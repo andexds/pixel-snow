@@ -1,6 +1,6 @@
 {
   "name": "pixel-snow",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Dependency-free pixel snow with DOM obstacles, snow piles and a calm-to-blizzard weather control.",
   "license": "MIT",
   "author": "Andrey Anashkin (https://anashk.in/)",

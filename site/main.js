@@ -1,4 +1,5 @@
 import { mountPixelSnow } from '../library/pixel-snow.js';
+import { meta } from './meta.js';
 
 // The language is given in the address (?lang=en or ?lang=ru, as on anashk.in) and remembered;
 // without one the page opens in the language picked last, else in Russian.
@@ -21,7 +22,8 @@ for (const link of document.querySelectorAll('a[href^="https://anashk.in/"]')) {
 }
 if (english) {
   document.documentElement.lang = 'en';
-  document.title = 'Pixel Snow — snow for websites';
+  document.title = meta.en.title;
+  document.querySelector('meta[name="description"]').content = meta.en.description;
   document.querySelector('[hreflang="ru"]').removeAttribute('aria-current');
   document.querySelector('[hreflang="en"]').setAttribute('aria-current', 'true');
   for (const element of document.querySelectorAll('[data-en]')) {
